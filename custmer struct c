@@ -1,0 +1,111 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <fstream>
+using namespace std;
+
+// Step 1: Create structure
+struct Order
+{
+    int orderID;
+    string customerName;
+    int numItems;
+    float pricePerItem;
+};
+
+// Function to calculate total bill
+float calculateTotal(Order o)
+{
+    return o.numItems * o.pricePerItem;
+}
+
+int main()
+{
+    vector<Order> orders;
+    int n;
+
+    cout << "Enter number of orders: ";
+    cin >> n;
+
+    // Step 3: Input orders
+    for (int i = 0; i < n; i++)
+    {
+        Order o;
+        cout << "\nOrder " << i + 1 << endl;
+
+        cout << "Enter Order ID: ";
+        cin >> o.orderID;
+
+        cout << "Enter Customer Name: ";
+        cin >> o.customerName;
+
+        cout << "Enter number of items: ";
+        cin >> o.numItems;
+        while (o.numItems <= 0)
+        {
+            cout << "Invalid! Number of items must be positive: ";
+            cin >> o.numItems;
+        }
+
+        cout << "Enter price per item: ";
+        cin >> o.pricePerItem;
+        while (o.pricePerItem <= 0)
+        {
+            cout << "Invalid! Price must be positive: ";
+            cin >> o.pricePerItem;
+        }
+
+        orders.push_back(o);
+    }
+
+    // Step 5: Write high-value orders to file
+    ofstream saveFile("priority_orders.txt");
+    if (!saveFile)
+    {
+        cout << "Error! File cannot be opened for writing." << endl;
+        return 0;
+    }
+
+    for (int i = 0; i < orders.size(); i++)
+    {
+        float totalAmount = calculateTotal(orders[i]);
+        if (totalAmount > 5000)
+        {
+            saveFile << orders[i].orderID << " "
+                     << orders[i].customerName << " "
+                     << orders[i].numItems << " "
+                     << orders[i].pricePerItem << " "
+                     << totalAmount << endl;
+        }
+    }
+
+    saveFile.close();
+    cout << "\nHigh-value orders saved to file successfully!" << endl;
+
+    // Step 6: Read and display priority orders
+    ifstream readFile("priority_orders.txt");
+    if (!readFile)
+    {
+        cout << "Error! File cannot be opened for reading." << endl;
+        return 0;
+    }
+
+    cout << "Priority Orders (Total > 5000):" << endl;
+
+    int id, items;
+    string name;
+    float price, total;
+
+    while (readFile >> id >> name >> items >> price >> total)
+    {
+        cout << "\nOrder ID: " << id << endl;
+        cout << "Customer Name: " << name << endl;
+        cout << "Number of Items: " << items << endl;
+        cout << "Price per Item: " << price << endl;
+        cout << "Total Amount: " << total << endl;
+    }
+
+    readFile.close();
+
+    return 0;
+}
