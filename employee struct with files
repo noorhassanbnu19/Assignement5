@@ -1,0 +1,75 @@
+#include <iostream>
+#include <vector>
+#include <string>
+#include <fstream>
+using namespace std;
+
+// Step 1: Employee structure
+struct Employee
+{
+    int id;
+    string name;
+    float monthlySalary;
+};
+
+int main()
+{
+    vector<Employee> employees;
+    int n;
+    float limit;
+
+    cout << "Enter number of employees: ";
+    cin >> n;
+
+    // Step 2: Input employee data
+    for (int i = 0; i < n; i++)
+    {
+        Employee emp;
+        cout << "\nEmployee " << i + 1 << endl;
+
+        cout << "Enter ID: ";
+        cin >> emp.id;
+
+        cout << "Enter name: ";
+        cin >> emp.name;
+
+        cout << "Enter monthly salary: ";
+        cin >> emp.monthlySalary;
+
+        employees.push_back(emp);
+    }
+
+    // Step 3: Get yearly salary limit
+    cout << "\nEnter yearly salary limit to filter employees: ";
+    cin >> limit;
+
+    // Step 4: Write high salary employees to a file
+    ofstream saveFile("top_salaries.txt");
+
+    if (!saveFile)
+    {
+        cout << "Error! File cannot be opened for writing." << endl;
+        return 0;
+    }
+
+    for (int i = 0; i < employees.size(); i++)
+    {
+        float yearlySalary = employees[i].monthlySalary * 12;
+
+        if (yearlySalary > limit)
+        {
+            saveFile << employees[i].id << " "
+                     << employees[i].name << " "
+                     << yearlySalary << endl;
+        }
+    }
+
+    saveFile.close();
+    cout << "\nHigh salary employees saved to file successfully!" << endl;
+
+    // Step 5: Read the file and display
+    ifstream readFile("top_salaries.txt");
+
+    if (!readFile)
+    {
+        cout << "Error! File cannot be opened for reading
