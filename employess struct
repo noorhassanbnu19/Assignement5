@@ -1,0 +1,87 @@
+#include <iostream>
+#include <vector>
+#include <fstream>
+using namespace std;
+
+// Step 1: Create the structure
+struct Employee
+{
+    int id;
+    string name;
+    float monthlySalary;
+};
+
+int main()
+{
+    // Step 2: Use vector
+    vector<Employee> employees;
+
+    int n;
+    cout << "Enter number of employees: ";
+    cin >> n;
+
+    // Step 3: Input employee data
+    for (int i = 0; i < n; i++)
+    {
+        Employee emp;
+
+        cout << endl;
+        cout << "Employee " << i + 1 << endl;
+
+        cout << "Enter ID: ";
+        cin >> emp.id;
+
+        cout << "Enter Name: ";
+        cin >> emp.name;
+
+        cout << "Enter Monthly Salary: ";
+        cin >> emp.monthlySalary;
+
+        employees.push_back(emp);
+    }
+
+    float limit;
+    cout << endl;
+    cout << "Enter yearly salary limit: ";
+    cin >> limit;
+
+    // open file for writing
+    ofstream file("high_salary.txt");
+
+    // Step 4: Calculate yearly salary and save to file
+    for (int i = 0; i < employees.size(); i++)
+    {
+        float yearlySalary = employees[i].monthlySalary * 12;
+
+        if (yearlySalary > limit)
+        {
+            file << employees[i].id << " ";
+            file << employees[i].name << " ";
+            file << yearlySalary << endl;
+        }
+    }
+
+    file.close();
+
+    // Read from file and display
+    ifstream readFile("high_salary.txt");
+
+    int id;
+    string name;
+    float salary;
+
+    cout << endl;
+    cout << "Employees with high salary:" << endl;
+
+    while (readFile >> id >> name >> salary)
+    {
+        cout << "ID: " << id << endl;
+        cout << "Name: " << name << endl;
+        cout << "Yearly Salary: " << salary << endl;
+        cout << endl;
+    }
+
+    readFile.close();
+
+    return 0;
+}
